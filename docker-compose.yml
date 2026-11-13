@@ -2,8 +2,8 @@ services:
 
   web:
     build: .
-    ports:
-      - "8080:80"
+    # Kein veröffentlichter Port: Traefik erreicht den Container über das
+    # Docker-Netz. Ein "ports:" ginge an der Server-Firewall (ufw) vorbei.
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.kolibri.rule=Host(`kolibri-inspect.de`) || Host(`www.kolibri-inspect.de`)"
